@@ -19,6 +19,7 @@ use PedalCMS\Fields\Taxonomy_Field;
 use PedalCMS\Fields\Relationship_Field;
 use PedalCMS\Fields\Conditional_Checkbox_Field;
 use PedalCMS\Fields\Conditional_Number_Field;
+use PedalCMS\Fields\Conditional_Radio_Field;
 use PedalCMS\Fields\Post_Type_Select_Field;
 
 defined( 'ABSPATH' ) || exit;
@@ -56,6 +57,7 @@ function register_custom_field_types(): void {
 	Field_Factory::register_type( 'relationship', Relationship_Field::class );
 	Field_Factory::register_type( 'conditional_checkbox', Conditional_Checkbox_Field::class );
 	Field_Factory::register_type( 'conditional_number', Conditional_Number_Field::class );
+	Field_Factory::register_type( 'conditional_radio', Conditional_Radio_Field::class );
 	Field_Factory::register_type( 'post_type_select', Post_Type_Select_Field::class );
 }
 

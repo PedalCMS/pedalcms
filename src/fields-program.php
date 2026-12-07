@@ -326,7 +326,7 @@ $pedalcms_fields = [
 								'button_label' => __( 'Add FAQ', 'pedal-cms' ),
 								'fields'       => [
 									[
-										'type'    => 'radio',
+										'type'    => 'conditional_radio',
 										'name'    => 'faq_type',
 										'label'   => __( 'FAQ Type', 'pedal-cms' ),
 										'options' => [
@@ -334,6 +334,10 @@ $pedalcms_fields = [
 											'local'  => __( 'Local FAQ', 'pedal-cms' ),
 										],
 										'default' => 'global',
+										'toggles' => [
+											'global' => [ 'faq_post' ],
+											'local'  => [ 'question', 'answer', 'faq_category' ],
+										],
 									],
 									[
 										'type'      => 'relationship',
