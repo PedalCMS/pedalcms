@@ -117,15 +117,15 @@ If you'd like breadcrumbs on your site, Pedal CMS supports several third party o
 
 ### Will it work with my theme?
 
-Pedal CMS is designed to work with any WordPress theme. If its styling clashes with your theme, switch the Presentation Mode to **Stealth** or **Ghost** under **Programs > Settings**.
+Pedal CMS is designed to work with any WordPress theme. If its styling clashes with your theme, switch the Presentation Mode to **Stealth** or **Ghost** under **Pedal > Settings**.
 
 ### Do I have to use the course catalog and directory?
 
-No. Both are optional. They are enabled by default but you can turn them off under ** Pedal > Settings ** on their respective tabs.
+No. Both are optional. They are enabled by default but you can turn them off under **Pedal > Settings** on their respective tabs.
 
 ### Can I change the wording, like "College" or "Credits"?
 
-Yes. Many labels, button texts, subpage titles and tab names can be changed from the settings page,  ** Pedal > Settings **. Every label can be overridden using hooks.
+Yes. Many labels, button texts, subpage titles and tab names can be changed from the settings page,  **Pedal > Settings**. Every label can be overridden using hooks.
 
 ### Can I hide a subpage on just one program?
 
@@ -133,7 +133,7 @@ Yes. Subpages are switched on site-wide in the settings, and you can disable any
 
 ### Is Pedal CMS a Learning Management System (LMS)?
 
-No. It is strictly for marketing your course catalog, not facilitating coursework.
+No. It is strictly for marketing your programs and course catalog, not facilitating coursework.
 
 ### Where can I get help?
 
