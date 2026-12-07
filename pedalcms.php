@@ -44,6 +44,7 @@ $pedalcms_includes = [
 	'/src/_autoload.php',
 	'/vendor/autoload.php',
 	'/vendor-prefixed/autoload.php',
+	'/src/functions.php',
 	'/src/cassette.php',
 	'/src/ajax.php',
 	'/src/assets.php',

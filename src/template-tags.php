@@ -80,20 +80,6 @@ if ( ! function_exists( 'pedalcms_get_archive_title' ) ) :
 
 endif;
 
-if ( ! function_exists( 'pedalcms_get_option' ) ) :
-	/**
-	 * Gets a plugin option setting.
-	 *
-	 * @param string $option The option key.
-	 * @param mixed $fallback The value to return when the option is not set.
-	 * @return mixed The option value.
-	 */
-	function pedalcms_get_option( string $option, $fallback = null ) {
-		return \PedalCMS\Core\Plugin::get_option( $option, $fallback );
-	}
-
-endif;
-
 
 if ( ! function_exists( 'pedalcms_register_program_subpage' ) ) :
 	/**
