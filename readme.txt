@@ -91,7 +91,6 @@ Set your brand's accent color, choose the header image size, and turn breadcrumb
 1. Go to Plugins > Add New
 2. Search for 'Pedal CMS'
 3. Click Install Now and then Activate
-4. Follow the setup wizard to configure courses, payments, and pages
 
 ### Using FTP
 
@@ -138,7 +137,7 @@ No. It is strictly for marketing your course catalog, not facilitating coursewor
 
 ### Where can I get help?
 
-Read the [documentation](https://pedalcms.com/docs/), visit [pedalcms.com](https://pedalcms.com) or post in the [support forum](https://wordpress.org/support/plugin/pedal-cms/).
+Read the [documentation](https://pedalcms.com/docs/), find [expert support at pedalcms.com](https://pedalcms.com/expert-support/) or post in the [support forum](https://wordpress.org/support/plugin/pedal-cms/).
 
 == Changelog ==
 
