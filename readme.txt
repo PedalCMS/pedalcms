@@ -1,6 +1,6 @@
 === Pedal CMS ===
 Contributors: pedalcms, markbranly, namithjawahar
-Tags: academic programs, courses, team, colleges, university
+Tags: academic programs, course catalog, team directory, higher education, college
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.2
