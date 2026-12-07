@@ -47,6 +47,9 @@ add_action( 'admin_init', __NAMESPACE__ . '\maybe_flush_rules' );
 // registered under a different menu_slug. Rewrite to the correct slug.
 add_filter( 'wp_redirect', __NAMESPACE__ . '\fix_settings_redirect', 10, 1 );
 
+// Let users who can manage application deadlines save them through options.php.
+add_filter( 'option_page_capability_pedalcms-deadlines', __NAMESPACE__ . '\deadlines_capability' );
+
 /**
  * Register custom CassetteCMF field types.
  *
@@ -82,6 +85,7 @@ function cassette_init(): void {
 	);
 
 	$settings_fields = require Plugin::$path . '/src/fields-settings.php';
+	$deadline_fields = require Plugin::$path . '/src/fields-deadlines.php';
 	$program_fields  = require Plugin::$path . '/src/fields-program.php';
 	$course_fields   = require Plugin::$path . '/src/fields-course.php';
 	$person_fields   = require Plugin::$path . '/src/fields-person.php';
@@ -152,9 +156,42 @@ function cassette_init(): void {
 		);
 	}
 
+	/*
+	 * Application deadlines are content, so they get their own page under
+	 * Programs, registered even when the settings UI is disabled. Anyone who
+	 * can edit other people's programs can manage them.
+	 */
+	$config['settings_pages'][] = [
+		'id'          => 'pedalcms-deadlines',
+		'menu_slug'   => 'pedalcms-deadlines',
+		'page_title'  => __( 'Application Deadlines', 'pedal-cms' ),
+		'menu_title'  => _x( 'Deadlines', 'menu item title', 'pedal-cms' ),
+		'capability'  => deadlines_capability(),
+		'parent_slug' => Plugin::$options_page_parent,
+		'position'    => 90,
+		'fields'      => $deadline_fields,
+	];
+
 	CassetteCMF::register_from_array(
 		apply_filters( 'pedalcms/cassette/config', $config )
 	);
+}
+
+/**
+ * Returns the capability needed to manage global application deadlines.
+ *
+ * Anyone who can edit other people's programs can manage them.
+ *
+ * Also called on filter: `option_page_capability_pedalcms-deadlines`
+ *
+ * @since 0.7.2
+ *
+ * @return string The capability.
+ */
+function deadlines_capability(): string {
+	$program_type = get_post_type_object( Program::POST_TYPE );
+
+	return $program_type ? $program_type->cap->edit_others_posts : 'edit_others_pedalcms_programs';
 }
 
 /**

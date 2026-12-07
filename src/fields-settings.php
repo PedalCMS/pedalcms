@@ -276,28 +276,6 @@ $pedalcms_fields = [
 							],
 
 							[
-								'label'        => __( 'Application Deadlines', 'pedal-cms' ),
-								'name'         => 'program_application_deadlines',
-								'type'         => 'repeater',
-								'description'  => __( 'Global application deadlines. Individual programs can override these.', 'pedal-cms' ),
-								'button_label' => __( 'Add Deadline', 'pedal-cms' ),
-								'fields'       => [
-									[
-										'label'       => __( 'Deadline Label', 'pedal-cms' ),
-										'name'        => 'label',
-										'type'        => 'text',
-										'placeholder' => _x( 'Fall, Spring, etc.', 'deadline label field placeholder', 'pedal-cms' ),
-									],
-									[
-										'label'       => __( 'Deadline Info', 'pedal-cms' ),
-										'name'        => 'info',
-										'type'        => 'text',
-										'placeholder' => _x( 'e.g. June 24th', 'deadline info field placeholder', 'pedal-cms' ),
-									],
-								],
-							],
-
-							[
 								'label'       => __( 'Request Info Button Text', 'pedal-cms' ),
 								'name'        => 'program_label_request_info_action',
 								'type'        => 'text',
