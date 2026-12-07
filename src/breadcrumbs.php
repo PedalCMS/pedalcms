@@ -283,6 +283,8 @@ function navxt_breadcrumb_linked( bool $linked, array $types, int $id = null ): 
  * @return array The filtered trail of crumbs.
  */
 function yoast_update_trail( array $crumbs ): array {
+	$crumbs = yoast_refresh_archive_urls( $crumbs );
+
 	if ( is_singular( Program::POST_TYPE ) ) {
 		return yoast_add_subpage( $crumbs );
 	}
@@ -293,6 +295,37 @@ function yoast_update_trail( array $crumbs ): array {
 
 	if ( is_unfiltered_archive() ) {
 		return relabel_archive_crumb( $crumbs, 'text' );
+	}
+
+	return $crumbs;
+}
+
+/**
+ * Points Yoast's post type archive crumbs for our post types at the live archive URL.
+ *
+ * Yoast builds these crumbs from the permalink stored in its indexables table.
+ * When a post type's archive slug changes (e.g. `has_archive` is overridden),
+ * that stored permalink stays stale until the indexables are rebuilt, so the
+ * crumb links back to the old archive URL.
+ *
+ * @since 0.7.2
+ *
+ * @param array $crumbs The current trail of crumbs.
+ * @return array The filtered trail of crumbs.
+ */
+function yoast_refresh_archive_urls( array $crumbs ): array {
+	$post_types = Plugin::post_types();
+
+	foreach ( $crumbs as $key => $crumb ) {
+		if ( ! is_array( $crumb ) || empty( $crumb['ptarchive'] ) || ! in_array( $crumb['ptarchive'], $post_types, true ) ) {
+			continue;
+		}
+
+		$url = get_post_type_archive_link( $crumb['ptarchive'] );
+
+		if ( $url ) {
+			$crumbs[ $key ]['url'] = $url;
+		}
 	}
 
 	return $crumbs;
