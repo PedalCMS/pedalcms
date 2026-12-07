@@ -36,7 +36,7 @@ function render_terms_grid( $atts ) {
 			'show_posts_link'    => true,
 			'label_posts'        => 'Posts',
 			'label_posts_single' => 'Post',
-			'label_sr_text'      => 'in %',
+			'label_sr_text'      => 'in %s',
 			'posts_link_prefix'  => 'Explore',
 			'wrapper_class'      => '',
 			'columns'            => 3,
