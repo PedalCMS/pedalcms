@@ -19,6 +19,7 @@ use PedalCMS\Fields\Taxonomy_Field;
 use PedalCMS\Fields\Relationship_Field;
 use PedalCMS\Fields\Conditional_Checkbox_Field;
 use PedalCMS\Fields\Conditional_Number_Field;
+use PedalCMS\Fields\Post_Type_Select_Field;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -55,6 +56,7 @@ function register_custom_field_types(): void {
 	Field_Factory::register_type( 'relationship', Relationship_Field::class );
 	Field_Factory::register_type( 'conditional_checkbox', Conditional_Checkbox_Field::class );
 	Field_Factory::register_type( 'conditional_number', Conditional_Number_Field::class );
+	Field_Factory::register_type( 'post_type_select', Post_Type_Select_Field::class );
 }
 
 /**
@@ -241,12 +243,21 @@ function fix_settings_redirect( string $location ): string {
  * @return array<string, array<string, string>>
  */
 function get_bidirectional_pairs(): array {
-	return [
+	$pairs = [
 		'pedalcms_program' => [ 'pedalcms_related_program_careers' => 'pedalcms_related_career_programs' ],
-		'pedalcms_career'  => [ 'pedalcms_related_career_programs' => 'pedalcms_related_program_careers' ],
 		'pedalcms_course'  => [ 'pedalcms_related_course_personnel' => 'pedalcms_related_person_courses' ],
 		'pedalcms_person'  => [ 'pedalcms_related_person_courses' => 'pedalcms_related_course_personnel' ],
 	];
+
+	$careers_post_type = Program::get_careers_post_type();
+
+	if ( '' === $careers_post_type ) {
+		unset( $pairs['pedalcms_program'] );
+	} elseif ( ! isset( $pairs[ $careers_post_type ] ) ) {
+		$pairs[ $careers_post_type ] = [ 'pedalcms_related_career_programs' => 'pedalcms_related_program_careers' ];
+	}
+
+	return $pairs;
 }
 
 /**

@@ -386,11 +386,9 @@ $pedalcms_fields = [
 							[
 								'label'       => __( 'Career Post Type', 'pedal-cms' ),
 								'name'        => 'program_subpage_careers_post_type',
-								'type'        => 'select',
+								'type'        => 'post_type_select',
 								'description' => __( 'Select the post type to associate careers with programs.', 'pedal-cms' ),
-								'options'     => [
-									'pedalcms_career' => 'pedalcms_career',
-								],
+								'exclude'     => [ 'pedalcms_program' ],
 								'default'     => 'pedalcms_career',
 							],
 
