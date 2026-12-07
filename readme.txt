@@ -142,5 +142,26 @@ Read the [documentation](https://pedalcms.com/docs/), visit [pedalcms.com](https
 
 == Changelog ==
 
+= Unreleased =
+* New: Programs → Deadlines page for global application deadlines, available to anyone who can edit other people's programs and kept when the settings screen is disabled. The field moved off Settings → Programs; existing deadlines carry over.
+* New: the Career Post Type setting lists the site's public post types, plus "None".
+* Fix: plugin templates rendered empty on block themes. FAQ pages, and archives without a plugin template, now use the theme's own templates.
+* Fix: program FAQ rows show only the fields for the selected type (Global or Local FAQ).
+* Fix: Yoast SEO breadcrumbs link to the current post type archive URL after its slug changes.
+* Fix: the terms grid shortcode no longer errors on PHP 8 with the default screen reader text.
+* Breaking: `pedalcms_get_option()` loads before the theme and can no longer be redefined. Use the `pedalcms/options/all` or `pedalcms/options/{$option}` filters instead.
+* Removed the unused legacy ACF field group definitions.
+
+= 0.7.1 =
+* Fix: asset URLs and the plugin slug now follow the install folder (`pedal-cms`).
+* Prefix the bundled CassetteCMF library to avoid conflicts with other plugins that use it.
+* WordPress.org deployment workflow and listing assets.
+
+= 0.7.0 =
+* Breaking: functions, hooks, post types and taxonomies use the `pedalcms` prefix (`pdl_` → `pedalcms_`, `pdl/` → `pedalcms/`).
+* Plugin files can no longer be loaded directly.
+* Inline styles are added with `wp_add_inline_style()`.
+* Course code and job title are read with `get_post_meta()`.
+
 = 0.6.7 =
 * Initial release.
