@@ -321,17 +321,9 @@ This project is licensed under the **GPL-2.0+** License - see the [LICENSE](LICE
 - **Website**: [https://pedalcms.com](https://pedalcms.com)
 - **Documentation**: [https://pedalcms.com/docs](https://pedalcms.com/docs)
 - **Issues**: [GitHub Issues](https://github.com/PedalCMS/pedalcms/issues)
-- **Community**: [WordPress.org Plugin Forum](https://wordpress.org/support/plugin/pedal-cms/)
+- **Community Support**: [WordPress.org Plugin Forum](https://wordpress.org/support/plugin/pedal-cms/)
+- **Expert Support**: [https://pedalcms.com/expert-support/](https://pedalcms.com/expert-support/)
 
-## 🚀 Roadmap
-
-### Upcoming Features
-- [ ] REST API enhancements
-- [ ] Additional Gutenberg blocks
-- [ ] Import/Export functionality
-- [ ] Advanced reporting dashboard
-- [ ] Multi-language support
-- [ ] Integration with learning management systems
 
 ### Version History
 See [GitHub Releases](https://github.com/PedalCMS/pedalcms/releases) and the changelog in `readme.txt`.
