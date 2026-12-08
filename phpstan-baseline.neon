@@ -301,12 +301,6 @@ parameters:
 			path: src/class-subpagemanager.php
 
 		-
-			message: '#^Method PedalCMS\\Core\\TemplateManager\:\:locate_template\(\) should return string but returns false\.$#'
-			identifier: return.type
-			count: 1
-			path: src/class-templatemanager.php
-
-		-
 			message: '#^PHPDoc tag @param references unknown parameter\: \$data$#'
 			identifier: parameter.notFound
 			count: 1
