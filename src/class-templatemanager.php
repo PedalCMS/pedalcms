@@ -106,6 +106,11 @@ class TemplateManager {
 
 		$template = trim( $template, "./ \n\r\t\v\0" );
 
+		// Prevent directory traversal and other invalid template names.
+		if ( '' === $template || ! preg_match( '#^[A-Za-z0-9_\-]+(/[A-Za-z0-9_\-]+)*$#', $template ) ) {
+			return '';
+		}
+
 		$pattern    = '%s/%s.php';
 		$theme_tmpl = sprintf( $pattern, self::$theme_folder, $template );
 		$theme_tmpl = locate_template( $theme_tmpl );
