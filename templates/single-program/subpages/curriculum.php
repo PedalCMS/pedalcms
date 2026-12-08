@@ -5,7 +5,7 @@ $pedalcms_program_post = pedalcms_args_or_global( 'post', $args );
 
 $pedalcms_defaults = [
 	'show_subpage'        => pedalcms_show_subpage( 'curriculum' ),
-	'subpage_content'     => pedalcms_get_field( 'pedalcms_apply_content', $pedalcms_program_post ),
+	'subpage_content'     => pedalcms_get_field( 'pedalcms_curriculum_lead', $pedalcms_program_post ),
 	'curriculum_sections' => pedalcms_get_field( 'pedalcms_curriculum_sections', $pedalcms_program_post ),
 ];
 
