@@ -822,6 +822,26 @@ class Program extends CustomPostType {
 	}
 
 	/**
+	 * Gets the post type used for the careers related to programs.
+	 *
+	 * Set in Settings → Subpages → Career Post Type. Sites that never saved
+	 * the setting keep the previous default, `pedalcms_career`.
+	 *
+	 * @since 0.7.2
+	 *
+	 * @return string The post type name, or an empty string when none is chosen.
+	 */
+	public static function get_careers_post_type(): string {
+		$post_type = Plugin::get_option( 'program_subpage_careers_post_type', 'pedalcms_career' );
+
+		if ( ! is_string( $post_type ) || '' === $post_type || \PedalCMS\Fields\Post_Type_Select_Field::NONE === $post_type || self::POST_TYPE === $post_type ) {
+			return '';
+		}
+
+		return $post_type;
+	}
+
+	/**
 	 * Initializes the subpage manager and adds builtin subpages.
 	 *
 	 * @since 0.1.0

@@ -373,8 +373,8 @@ class SubpageManager {
 	 */
 	public function get_active_subpage( string $return_type = 'slug' ) {
 		$slug = get_query_var( $this->query_var );
-
-		$slug = $slug ? $slug : 'index';
+		$slug = $this->requested_subpage();
+		$slug = $this->is_valid_subpage( $slug ) ? $slug : 'index';
 
 		if ( 'slug' === $return_type ) {
 			return $slug;
@@ -391,6 +391,32 @@ class SubpageManager {
 		return $this->active_subpage;
 	}
 
+	/**
+	 * The raw subpage slug requested in the URL, or 'index'.
+	 *
+	 * @since 0.7.2
+	 *
+	 * @return string
+	 */
+	private function requested_subpage(): string {
+		$slug = get_query_var( $this->query_var );
+
+		return is_string( $slug ) && '' !== $slug ? $slug : 'index';
+	}
+
+	/**
+	 * Whether a slug names a subpage that is registered and enabled.
+	 *
+	 * @since 0.7.2
+	 *
+	 * @param string $slug The subpage slug.
+	 * @return bool
+	 */
+	private function is_valid_subpage( string $slug ): bool {
+		$subpages = $this->get_subpages( true, 'hash' );
+
+		return is_array( $subpages ) && array_key_exists( $slug, $subpages );
+	}
 	/**
 	 * Tests whether the subpage is currently active.
 	 *

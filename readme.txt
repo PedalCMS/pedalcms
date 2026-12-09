@@ -1,6 +1,6 @@
 === Pedal CMS ===
 Contributors: pedalcms, markbranly, namithjawahar
-Tags: academic programs, courses, team, colleges, university
+Tags: academic programs, course catalog, team directory, higher education, college
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.2
@@ -91,7 +91,6 @@ Set your brand's accent color, choose the header image size, and turn breadcrumb
 1. Go to Plugins > Add New
 2. Search for 'Pedal CMS'
 3. Click Install Now and then Activate
-4. Follow the setup wizard to configure courses, payments, and pages
 
 ### Using FTP
 
@@ -118,15 +117,15 @@ If you'd like breadcrumbs on your site, Pedal CMS supports several third party o
 
 ### Will it work with my theme?
 
-Pedal CMS is designed to work with any WordPress theme. If its styling clashes with your theme, switch the Presentation Mode to **Stealth** or **Ghost** under **Programs > Settings**.
+Pedal CMS is designed to work with any WordPress theme. If its styling clashes with your theme, switch the Presentation Mode to **Stealth** or **Ghost** under **Pedal > Settings**.
 
 ### Do I have to use the course catalog and directory?
 
-No. Both are optional. They are enabled by default but you can turn them off under ** Pedal > Settings ** on their respective tabs.
+No. Both are optional. They are enabled by default but you can turn them off under **Pedal > Settings** on their respective tabs.
 
 ### Can I change the wording, like "College" or "Credits"?
 
-Yes. Many labels, button texts, subpage titles and tab names can be changed from the settings page,  ** Pedal > Settings **. Every label can be overridden using hooks.
+Yes. Many labels, button texts, subpage titles and tab names can be changed from the settings page,  **Pedal > Settings**. Every label can be overridden using hooks.
 
 ### Can I hide a subpage on just one program?
 
@@ -134,13 +133,34 @@ Yes. Subpages are switched on site-wide in the settings, and you can disable any
 
 ### Is Pedal CMS a Learning Management System (LMS)?
 
-No. It is strictly for marketing your course catalog, not facilitating coursework.
+No. It is strictly for marketing your programs and course catalog, not facilitating coursework.
 
 ### Where can I get help?
 
-Read the [documentation](https://pedalcms.com/docs/), visit [pedalcms.com](https://pedalcms.com) or post in the [support forum](https://wordpress.org/support/plugin/pedal-cms/).
+Read the [documentation](https://pedalcms.com/docs/), find [expert support at pedalcms.com](https://pedalcms.com/expert-support/) or post in the [support forum](https://wordpress.org/support/plugin/pedal-cms/).
 
 == Changelog ==
+
+= Unreleased =
+* New: Programs → Deadlines page for global application deadlines, available to anyone who can edit other people's programs and kept when the settings screen is disabled. The field moved off Settings → Programs; existing deadlines carry over.
+* New: the Career Post Type setting lists the site's public post types, plus "None".
+* Fix: plugin templates rendered empty on block themes. FAQ pages, and archives without a plugin template, now use the theme's own templates.
+* Fix: program FAQ rows show only the fields for the selected type (Global or Local FAQ).
+* Fix: Yoast SEO breadcrumbs link to the current post type archive URL after its slug changes.
+* Fix: the terms grid shortcode no longer errors on PHP 8 with the default screen reader text.
+* Breaking: `pedalcms_get_option()` loads before the theme and can no longer be redefined. Use the `pedalcms/options/all` or `pedalcms/options/{$option}` filters instead.
+* Removed the unused legacy ACF field group definitions.
+
+= 0.7.1 =
+* Fix: asset URLs and the plugin slug now follow the install folder (`pedal-cms`).
+* Prefix the bundled CassetteCMF library to avoid conflicts with other plugins that use it.
+* WordPress.org deployment workflow and listing assets.
+
+= 0.7.0 =
+* Breaking: functions, hooks, post types and taxonomies use the `pedalcms` prefix (`pdl_` → `pedalcms_`, `pdl/` → `pedalcms/`).
+* Plugin files can no longer be loaded directly.
+* Inline styles are added with `wp_add_inline_style()`.
+* Course code and job title are read with `get_post_meta()`.
 
 = 0.6.7 =
 * Initial release.

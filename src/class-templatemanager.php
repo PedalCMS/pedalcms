@@ -82,7 +82,9 @@ class TemplateManager {
 	public function maybe_use_template( string $current_template ): string {
 		foreach ( $this->templates as $template ) {
 			if ( call_user_func( $template['callback'], ...$template['args'] ) ) {
-				return $this->locate_template( $template['name'] );
+				$path = $this->locate_template( $template['name'] );
+
+				return $path && file_exists( $path ) ? $path : $current_template;
 			}
 		}
 
@@ -101,10 +103,15 @@ class TemplateManager {
 				wp_trigger_error( __METHOD__, 'Theme folder not set in ' . static::class );
 			}
 
-			return false;
+			return '';
 		}
 
 		$template = trim( $template, "./ \n\r\t\v\0" );
+
+		// Prevent directory traversal and other invalid template names.
+		if ( '' === $template || ! preg_match( '#^[A-Za-z0-9_\-]+(/[A-Za-z0-9_\-]+)*$#', $template ) ) {
+			return '';
+		}
 
 		$pattern    = '%s/%s.php';
 		$theme_tmpl = sprintf( $pattern, self::$theme_folder, $template );

@@ -86,4 +86,29 @@ class ClassProgramTest extends FeatureTestCase {
 
 		$this->assertSame( $deadlines, \PedalCMS\Core\Program::get_application_deadlines( $post_id ) );
 	}
+
+	public function test_careers_post_type_defaults_to_pedalcms_career_when_never_saved(): void {
+		$this->delete_plugin_option( 'program_subpage_careers_post_type' );
+
+		$this->assertSame( 'pedalcms_career', \PedalCMS\Core\Program::get_careers_post_type() );
+	}
+
+	public function test_careers_post_type_uses_saved_setting(): void {
+		$this->set_plugin_option( 'program_subpage_careers_post_type', 'job_listing' );
+
+		$this->assertSame( 'job_listing', \PedalCMS\Core\Program::get_careers_post_type() );
+		$this->assertSame(
+			[ 'pedalcms_related_career_programs' => 'pedalcms_related_program_careers' ],
+			\PedalCMS\Core\get_bidirectional_pairs()['job_listing']
+		);
+		$this->assertArrayNotHasKey( 'pedalcms_career', \PedalCMS\Core\get_bidirectional_pairs() );
+	}
+
+	public function test_careers_post_type_none_disables_careers_relationship(): void {
+		$this->set_plugin_option( 'program_subpage_careers_post_type', \PedalCMS\Fields\Post_Type_Select_Field::NONE );
+
+		$this->assertSame( '', \PedalCMS\Core\Program::get_careers_post_type() );
+		$this->assertArrayNotHasKey( 'pedalcms_program', \PedalCMS\Core\get_bidirectional_pairs() );
+		$this->assertArrayHasKey( 'pedalcms_course', \PedalCMS\Core\get_bidirectional_pairs() );
+	}
 }

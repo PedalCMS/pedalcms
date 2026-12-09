@@ -7,6 +7,8 @@
  */
 defined( 'ABSPATH' ) || exit;
 
+global $post;
+
 if ( ! \PedalCMS\Core\Plugin::is_rendering_block_template() ) {
 	pedalcms_get_template_part( 'common/header' );
 }

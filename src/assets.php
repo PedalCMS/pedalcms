@@ -98,14 +98,11 @@ function enqueue_assets() {
 		}
 	}
 
-	if ( ! is_admin() && 'none' !== $presentation_mode ) {
-		if ( is_singular() ) {
-			$post = get_post();
+	$post          = is_singular() ? get_post() : null;
+	$has_shortcode = $post && has_shortcode( (string) $post->post_content, 'pedalcms_terms_grid' );
 
-			if ( strpos( $post->post_content, '[pedalcms_terms_grid ' ) ) {
-				wp_enqueue_style( 'pedalcms-terms-grid' );
-			}
-		}
+	if ( ! is_admin() && 'none' !== $presentation_mode && $has_shortcode ) {
+		wp_enqueue_style( 'pedalcms-terms-grid' );
 	}
 
 	$is_plugin_content =
@@ -123,14 +120,16 @@ function enqueue_assets() {
 		}
 	}
 
-	if ( ! is_admin() ) {
+	if ( ! is_admin() && 'none' !== $presentation_mode ) {
 		$options_css = get_options_inline_css();
 
 		if ( $options_css ) {
 			wp_enqueue_style( 'pedalcms-options' );
 			wp_add_inline_style( 'pedalcms-options', $options_css );
 		}
+	}
 
+	if ( ! is_admin() && ( $is_plugin_content || $has_shortcode ) ) {
 		wp_enqueue_script( 'pedalcms-global' );
 	}
 }

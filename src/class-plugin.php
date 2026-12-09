@@ -457,17 +457,19 @@ class Plugin {
 	public static function setup_template_manager(): void {
 		$templates = self::get_templates_map();
 
-		if ( self::can_register_block_templates() ) {
-			self::register_legacy_template_block();
-			self::register_block_templates( $templates );
-			return;
-		}
-
+		// Needed in both paths: the constructor sets the template locations used by
+		// TemplateManager::load_template(), which also renders block template content.
 		$pedalcms_template_manager = new TemplateManager(
 			self::$template_path,
 			self::$name,
 			$templates
 		);
+
+		if ( self::can_register_block_templates() ) {
+			self::register_legacy_template_block();
+			self::register_block_templates( $templates );
+			return;
+		}
 
 		add_filter( 'template_include', [ $pedalcms_template_manager, 'maybe_use_template' ], PHP_INT_MAX );
 	}
@@ -534,6 +536,11 @@ class Plugin {
 	 */
 	private static function register_block_templates( array $templates ): void {
 		foreach ( $templates as $template ) {
+			// Without a PHP template to render (e.g. FAQs), leave the theme's own template in place.
+			if ( ! is_file( TemplateManager::locate_template( $template['name'] ) ) ) {
+				continue;
+			}
+
 			$args = [
 				'title'       => ucwords( str_replace( '-', ' ', $template['name'] ) ),
 				'description' => sprintf(

@@ -11,6 +11,17 @@ namespace PedalCMS;
 
 defined( 'ABSPATH' ) || exit;
 
+// The Related Careers field only exists when a career post type is chosen in the settings.
+$pedalcms_careers_post_type    = \PedalCMS\Core\Program::get_careers_post_type();
+$pedalcms_careers_relationship = '' === $pedalcms_careers_post_type ? [] : [
+	[
+		'type'      => 'relationship',
+		'name'      => 'pedalcms_related_program_careers',
+		'label'     => __( 'Related Careers', 'pedal-cms' ),
+		'post_type' => $pedalcms_careers_post_type,
+	],
+];
+
 $pedalcms_fields = [
 	[
 		'type'          => 'metabox',
@@ -180,27 +191,24 @@ $pedalcms_fields = [
 					// ── Careers ─────────────────────────────────────────────────
 					[
 						'label'  => __( 'Careers', 'pedal-cms' ),
-						'fields' => [
+						'fields' => array_merge(
 							[
-								'type'        => 'checkbox',
-								'name'        => 'pedalcms_show_careers_section',
-								'label'       => __( 'Show Careers Section', 'pedal-cms' ),
-								'default'     => 1,
-								'class'       => 'is-fancy-toggle',
-								'conditional' => [ 'pedalcms_careers_lead', 'pedalcms_related_program_careers' ],
+								[
+									'type'        => 'checkbox',
+									'name'        => 'pedalcms_show_careers_section',
+									'label'       => __( 'Show Careers Section', 'pedal-cms' ),
+									'default'     => 1,
+									'class'       => 'is-fancy-toggle',
+									'conditional' => [ 'pedalcms_careers_lead', 'pedalcms_related_program_careers' ],
+								],
+								[
+									'type'  => 'wysiwyg',
+									'name'  => 'pedalcms_careers_lead',
+									'label' => __( 'Careers Lead', 'pedal-cms' ),
+								],
 							],
-							[
-								'type'  => 'wysiwyg',
-								'name'  => 'pedalcms_careers_lead',
-								'label' => __( 'Careers Lead', 'pedal-cms' ),
-							],
-							[
-								'type'      => 'relationship',
-								'name'      => 'pedalcms_related_program_careers',
-								'label'     => __( 'Related Careers', 'pedal-cms' ),
-								'post_type' => 'pedalcms_career',
-							],
-						],
+							$pedalcms_careers_relationship
+						),
 					],
 
 					// ── Faculty & Staff ──────────────────────────────────────────
@@ -318,7 +326,7 @@ $pedalcms_fields = [
 								'button_label' => __( 'Add FAQ', 'pedal-cms' ),
 								'fields'       => [
 									[
-										'type'    => 'radio',
+										'type'    => 'conditional_radio',
 										'name'    => 'faq_type',
 										'label'   => __( 'FAQ Type', 'pedal-cms' ),
 										'options' => [
@@ -326,6 +334,10 @@ $pedalcms_fields = [
 											'local'  => __( 'Local FAQ', 'pedal-cms' ),
 										],
 										'default' => 'global',
+										'toggles' => [
+											'global' => [ 'faq_post' ],
+											'local'  => [ 'question', 'answer', 'faq_category' ],
+										],
 									],
 									[
 										'type'      => 'relationship',

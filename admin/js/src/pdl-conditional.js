@@ -102,12 +102,84 @@
 		});
 	}
 
+	/**
+	 * Find a field wrapper by name inside a scope.
+	 *
+	 * Repeater rows rename their sub-fields (data-field-name becomes
+	 * `repeater[0][name]`), so match the plain name or the `[name]` suffix.
+	 *
+	 * @param {Object} $scope Element to search in.
+	 * @param {string} name   Field name.
+	 * @return {Object} Matching wrapper (may be empty).
+	 */
+	function findField($scope, name) {
+		return $scope
+			.find(
+				'[data-field-name="' + name + '"], [data-field-name$="[' + name + ']"]'
+			)
+			.first();
+	}
+
+	/**
+	 * Radio Toggles
+	 *
+	 * Reads `data-pdl-radio-toggles` from radio wrapper elements: a JSON map
+	 * of option value => field names to show for that value. Every field in
+	 * the map is hidden unless the checked value lists it. Searches are
+	 * scoped to the nearest table, which is a single row inside repeaters.
+	 */
+	function initRadioToggles() {
+		$('[data-pdl-radio-toggles]').each(function () {
+			const $wrapper = $(this);
+
+			if ($wrapper.data('pdlRadioTogglesInit')) {
+				return;
+			}
+
+			const toggles = $wrapper.data('pdl-radio-toggles');
+
+			if (!toggles || typeof toggles !== 'object') {
+				return;
+			}
+
+			$wrapper.data('pdlRadioTogglesInit', true);
+
+			const $scope = $wrapper.closest('table');
+			const allNames = [];
+
+			Object.keys(toggles).forEach(function (value) {
+				[].concat(toggles[value]).forEach(function (name) {
+					if (allNames.indexOf(name) === -1) {
+						allNames.push(name);
+					}
+				});
+			});
+
+			function toggle() {
+				const checked = $wrapper.find('input[type="radio"]:checked').val();
+				const visible = [].concat(toggles[checked] || []);
+
+				allNames.forEach(function (name) {
+					const $target = findField($scope, name);
+					if ($target.length) {
+						rowOrSelf($target).toggle(visible.indexOf(name) !== -1);
+					}
+				});
+			}
+
+			toggle();
+			$wrapper.on('change', 'input[type="radio"]', toggle);
+		});
+	}
+
 	$(document).ready(function () {
 		initConditionalToggles();
 		initShowIfFields();
+		initRadioToggles();
 	});
 	$(document).on('cassette-cmf-fields-added', function () {
 		initConditionalToggles();
 		initShowIfFields();
+		initRadioToggles();
 	});
 })(window.jQuery);
